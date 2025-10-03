@@ -1,0 +1,222 @@
+{
+  "theme.openapi.response.title": {
+    "message": "响应",
+    "description": "API响应部分的标题"
+  },
+  "theme.openapi.response.clear": {
+    "message": "清除",
+    "description": "清除响应内容的按钮文本"
+  },
+  "theme.openapi.response.placeholder": {
+    "message": "响应将显示在这里...",
+    "description": "响应区域为空时的占位文本"
+  },
+  "theme.openapi.response.headersTab": {
+    "message": "头部信息",
+    "description": "响应头标签页名称"
+  },
+  "theme.openapi.tabs.responses.label": {
+    "message": "响应示例",
+    "description": "响应示例标签页名称"
+  },
+  "theme.openapi.request.body.title": {
+    "message": "请求体",
+    "description": "请求体部分的标题"
+  },
+  "theme.openapi.request.accept.title": {
+    "message": "接受类型",
+    "description": "Accept头部的标题"
+  },
+  "theme.openapi.request.sendButton": {
+    "message": "发送",
+    "description": "发送API请求的按钮文本"
+  },
+  "theme.openapi.request.requiredLabel": {
+    "message": "必填",
+    "description": "标记必填字段的标签"
+  },
+  "theme.openapi.request.title": {
+    "message": "请求",
+    "description": "请求部分的标题"
+  },
+  "theme.openapi.request.collapseAll": {
+    "message": "全部折叠",
+    "description": "折叠所有内容的按钮文本"
+  },
+  "theme.openapi.request.expandAll": {
+    "message": "全部展开",
+    "description": "展开所有内容的按钮文本"
+  },
+  "theme.openapi.request.baseUrl.title": {
+    "message": "基础URL",
+    "description": "基础URL输入框的标题"
+  },
+  "theme.openapi.request.auth.title": {
+    "message": "认证",
+    "description": "认证部分的标题"
+  },
+  "theme.openapi.request.parameters.title": {
+    "message": "参数",
+    "description": "参数部分的标题"
+  },
+  "theme.openapi.request.fetchingMessage": {
+    "message": "请求中...",
+    "description": "API请求进行中的提示信息"
+  },
+  "theme.openapi.request.connectionFailed": {
+    "message": "连接失败",
+    "description": "API连接失败时的错误信息"
+  },
+  "theme.openapi.server.editButton": {
+    "message": "编辑",
+    "description": "编辑服务器设置的按钮文本"
+  },
+  "theme.openapi.server.hideButton": {
+    "message": "隐藏",
+    "description": "隐藏服务器设置的按钮文本"
+  },
+  "theme.openapi.paramOptions.showOptional": {
+    "message": "显示可选参数",
+    "description": "显示可选参数的按钮文本"
+  },
+  "theme.openapi.paramOptions.hideOptional": {
+    "message": "隐藏可选参数",
+    "description": "隐藏可选参数的按钮文本"
+  },
+  "theme.openapi.formFileUpload.clearButton": {
+    "message": "清除",
+    "description": "清除文件上传的按钮文本"
+  },
+  "theme.openapi.form.fieldRequired": {
+    "message": "此字段为必填项",
+    "description": "必填字段的验证错误信息"
+  },
+  "theme.openapi.auth.bearerToken": {
+    "message": "Bearer令牌",
+    "description": "Bearer令牌认证的标签"
+  },
+  "theme.openapi.auth.username": {
+    "message": "用户名",
+    "description": "用户名输入框的标签"
+  },
+  "theme.openapi.auth.password": {
+    "message": "密码",
+    "description": "密码输入框的标签"
+  },
+  "theme.openapi.auth.securityScheme": {
+    "message": "安全方案",
+    "description": "安全方案选择的标签"
+  },
+  "theme.openapi.responseExamples.example": {
+    "message": "示例",
+    "description": "响应示例的标题"
+  },
+  "theme.openapi.responseExamples.autoExample": {
+    "message": "自动生成示例",
+    "description": "自动生成的响应示例的标签"
+  },
+  "theme.openapi.body.exampleFromSchema": {
+    "message": "从架构生成的示例",
+    "description": "从架构生成的请求体示例的标签"
+  },
+  "theme.openapi.statusCodes.responseHeaders": {
+    "message": "响应头",
+    "description": "响应头部分的标题"
+  },
+  "theme.openapi.statusCodes.schemaTitle": {
+    "message": "架构",
+    "description": "架构部分的标题"
+  },
+  "theme.openapi.schemaItem.required": {
+    "message": "必填",
+    "description": "标记必填字段的标签"
+  },
+  "theme.openapi.schemaItem.deprecated": {
+    "message": "已弃用",
+    "description": "标记已弃用字段的标签"
+  },
+  "theme.openapi.schemaItem.nullable": {
+    "message": "可空",
+    "description": "标记可空字段的标签"
+  },
+  "theme.openapi.schemaItem.defaultValue": {
+    "message": "默认值",
+    "description": "默认值字段的标签"
+  },
+  "theme.openapi.schemaItem.example": {
+    "message": "示例",
+    "description": "示例字段的标签"
+  },
+  "theme.openapi.schemaItem.examples": {
+    "message": "示例集",
+    "description": "示例集合的标签"
+  },
+  "theme.openapi.schemaItem.description": {
+    "message": "描述",
+    "description": "描述字段的标签"
+  },
+  "theme.openapi.schemaItem.constantValue": {
+    "message": "常量值",
+    "description": "常量值字段的标签"
+  },
+  "theme.openapi.schemaItem.enumValue": {
+    "message": "枚举值",
+    "description": "枚举值字段的标签"
+  },
+  "theme.openapi.schemaItem.enumDescription": {
+    "message": "描述",
+    "description": "枚举值描述字段的标签"
+  },
+  "theme.openapi.schemaItem.possibleValues": {
+    "message": "可能的值",
+    "description": "可能值列表的标题"
+  },
+  "theme.openapi.schemaItem.oneOf": {
+    "message": "满足其一",
+    "description": "oneOf约束的标签"
+  },
+  "theme.openapi.schemaItem.anyOf": {
+    "message": "满足任意",
+    "description": "anyOf约束的标签"
+  },
+  "theme.openapi.paramsDetails.parametersTitle": {
+    "message": "参数详情",
+    "description": "参数详情部分的标题"
+  },
+  "theme.openapi.securitySchemes.name": {
+    "message": "名称",
+    "description": "安全方案名称字段的标签"
+  },
+  "theme.openapi.securitySchemes.type": {
+    "message": "类型",
+    "description": "安全方案类型字段的标签"
+  },
+  "theme.openapi.securitySchemes.scopes": {
+    "message": "作用域",
+    "description": "安全方案作用域字段的标签"
+  },
+  "theme.openapi.securitySchemes.in": {
+    "message": "位置",
+    "description": "安全方案位置字段的标签"
+  },
+  "theme.openapi.securitySchemes.flows": {
+    "message": "流程",
+    "description": "安全方案流程字段的标签"
+  },
+  "theme.openapi.securitySchemes.description": {
+    "message": "描述",
+    "description": "安全方案描述字段的标签"
+  },
+  "theme.openapi.securitySchemes.scheme": {
+    "message": "方案",
+    "description": "安全方案方案字段的标签"
+  },
+  "theme.openapi.securitySchemes.bearerFormat": {
+    "message": "Bearer格式",
+    "description": "Bearer格式字段的标签"
+  },
+  "theme.openapi.securitySchemes.openIdConnectUrl": {
+    "message": "OpenID Connect URL",
+    "description": "OpenID Connect URL字段的标签"
+  }
+}

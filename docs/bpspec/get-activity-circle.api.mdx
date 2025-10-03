@@ -1,0 +1,71 @@
+---
+id: get-activity-circle
+title: "计算并获取用户社交圈（犇圈）"
+description: "计算并获取用户社交圈（犇圈）"
+sidebar_label: "计算并获取用户社交圈（犇圈）"
+hide_title: true
+hide_table_of_contents: true
+api: eJytVctu20YU/RXhrlpgarnuY8GdkQaNdoHhrgQtRuS1OAk5ZGaGbgSCQGOntWrUTgIbTZwqcQQ4gZGiNgoUdasI7cfUQ0or/0IzJOWHpL6Arvi6j3POPXMZg6ItCVYdsjf7w6MeNAgEIQqqWMBrDljQQrVoK7bKVPsaE7aHQCCkgvqoUJjMGBgHC0KqXCDAqY9gQcQcICBtF30KVgyqHZrXjCtsoQACK4HwqSpefbAACQGBdyIm0AFLiQgJOChtwUID5C2MbPcw7ZxUap9A0jCxMgy4RGlqL8zPm8tE/OaG7nayNzvp8y4QsAOukCsTR8PQY3ZOsHpLmuB4GmjQvIW2MlSFkUOxopVAGXnqUhwVgraBAFPoy3/ON7L8CzUmyQ+PXxZ80s5D/ehJ9vT+JTkIfI6s5aq/Lxwxrj7+cKpy+mx9tLEFyRX96+X4yroNAoopzxS+6oSaQt/0n6V8gVTv90/720WT7On90d6W7j/QncfD3qFJtKnt4g12GXozCDykfAqofrWWPu8W80yfvRxuvK4socNkJRvs6B+enA2+0Z2901/6lWUR4R9frE1RKkdHoIm8ifwaN/fnAP6S41LpNEgSU/GjWV7TX305Wj9Mu1t6szfa3RseH/+fjqNlRhknlWC8NaVP0Vdv7+vvXoxPE8pZVp201kn645o++Gm0fnj6ey+9d3w26NRdpA6K98xhJpXyYZV6ETbOBl/PsPu4ts94rfi0QMCndy8eJjNKGrmoUlEVyZn+vQr2xvLyzYre2dL93ezFvRkjzrU6L3ihQiMpxjfB/aiXHT3Wv/483D7RD74tzlR28Ntp/0B3O2eDTmHlgrKPyg3KhZivQOWCBVUVBJ6s2rlXqnHEnMT0R7E6Xo6R8N62cpUKpVWt2oHAucKBc7Ip82XG+EqQky8NmG1uZN/vVRZv1oCAqVOgfX9ufm7ejDYMpPJp7oly2/4nIlc0OJdc4V1VDT3KuGmRg45LknXISRpPj38AllkQDQJuYCxWhzhuUomfCS9JzOs7EYo2WPUGgVUqGG0aXvUYHCbNvQPWCvXk5I6PL84MvLNUzvXdysWqI7PBjj3IjQNzl4IFQOA2tss/UdJICBQ2znEUXxZtG0N1KWfqnJrpnM/90+vLkCR/Akxs1mQ=
+sidebar_class_name: "get api-method"
+info_path: docs/bpspec/犇站-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"计算并获取用户社交圈（犇圈）"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/tools/circle/{uid}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+计算并获取用户社交圈（犇圈）
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"uid","schema":{"type":"integer","format":"int32"},"required":true,"description":"用户 ID"}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={undefined}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"犇圈结果","content":{"application/json":{"schema":{"type":"object","properties":{"result":{"type":"array","items":{"type":"object","properties":{"uid":{"type":"integer","format":"int32","description":"该犇圈成员的用户 ID"},"weight":{"type":"integer","format":"uint64","description":"权重"}},"required":["uid","weight"],"title":"ActivityCircleItem"},"description":"犇圈成员基于权重的降序列表"},"cacheHit":{"type":"boolean","description":"如果结果来自 Redis 缓存，则为 True。"}},"required":["result","benbenCnt","cacheHit"],"title":"ActivityCircleResponse"}}}},"500":{"description":"内部服务错误","content":{"application/json":{"schema":{"type":"object","properties":{"reason":{"type":"string","description":"错误原因"},"request":{"type":"array","description":"请求头部信息（[header-name, header-value]）","items":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"string"}}},"status":{"type":"integer","description":"HTTP 响应码"}},"required":["reason","status","request"]}}}}}}
+>
+  
+</StatusCodes>
+
+
+      

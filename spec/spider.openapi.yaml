@@ -1,0 +1,90 @@
+openapi: 3.0.0
+info:
+  title: 犇站爬虫 HTTP API
+  version: 1.0.0
+servers:
+  - url: https://spider.benben.sbs
+tags: 
+ - name: 任务队列
+
+paths:
+  /{uids}:
+    get:
+      summary: 请求抓取
+      tags: [任务队列]
+      parameters:
+        - in: path
+          name: uids
+          schema:
+            type: string
+            pattern: '^(\d+,)*\d+$'
+          required: true
+          description: 需要请求抓取的用户 ID 列表（半角逗号分隔）
+      responses:
+        "200":
+          description: 表示请求已经收到。
+          content:
+            application/json:
+              schema:
+                type: string
+                enum: [Ok, "Invalid Request Format"]
+  /:
+    get:
+      summary: 获取任务列表
+      tags: [任务队列]
+      parameters:
+        - in: path
+          name: uid
+          schema:
+            type: string
+            pattern: '^(\d+,)*\d+$'
+          required: true
+          description: 需要请求抓取的用户 ID 列表
+      responses:
+        "200":
+          description: 成功获取到列表。
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AllTaskStatus" }
+
+components:
+  schemas:
+    AllTaskStatus:
+      type: object
+      required:
+        - pending
+        - running
+        - queue_length
+      properties:
+        pending:
+          type: array
+          description: 队列中待处理的任务列表
+          items: { $ref: "#/components/schemas/TaskItem" }
+        running:
+          type: array
+          description: 当前正在运行的任务列表
+          items: { $ref: "#/components/schemas/TaskItem" }
+        queue_length:
+          type: integer
+          description: 待处理队列的总长度
+          minimum: 0
+          example: 3
+
+    TaskItem:
+      type: object
+      required:
+        - uid
+        - full
+      properties:
+        uid:
+          type: integer
+          description: 待抓取的用户 ID
+          format: int64
+          minimum: 1
+          example: 114514
+        full:
+          type: boolean
+          description: 保留字段
+          example: false
+
+  responses: {}

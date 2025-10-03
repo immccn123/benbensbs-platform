@@ -1,0 +1,493 @@
+openapi: 3.0.0
+info:
+  title: 犇站 API
+  version: 1.0.0
+servers:
+  - url: https://core.benben.sbs
+tags:
+  - name: 用户历史
+  - name: 检索
+  - name: 统计
+  - name: 杂项
+
+paths:
+  /blackHistory/feed/{uid}:
+    get:
+      tags:
+        - 用户历史
+      summary: 用户历史
+      operationId: getHistoryFeed
+      parameters:
+        - in: path
+          name: uid
+          schema:
+            type: integer
+            format: uint64
+          required: true
+          description: 该用户的用户 ID
+        - in: query
+          name: per_page
+          schema:
+            type: integer
+            format: uint64
+            default: 50
+          required: true
+          description: 每页的数量
+        - in: query
+          name: page
+          schema:
+            type: integer
+            format: uint64
+            default: 1
+          required: true
+          description: 第 N 页（从 1 开始编号）
+      responses:
+        "200":
+          description: 成功获取。
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  feeds:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/FeedModel"
+                    description: 犇犇列表
+                  count:
+                    type: integer
+                    format: uint64
+                    description: 用户总计的犇犇发送数量
+        "500":
+          $ref: "#/components/responses/AppError"
+
+  /blackHistory/usernames/{uid}:
+    get:
+      tags:
+        - 用户历史
+      summary: 获取这个用户曾经/当前使用的用户名
+      operationId: getHistoryUsernameByUid
+      parameters:
+        - in: path
+          name: uid
+          schema:
+            type: integer
+            format: uint64
+          required: true
+          description: 用户 ID
+      responses:
+        "200":
+          description: 获取成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                description: 用户名的列表
+        "500":
+          $ref: "#/components/responses/AppError"
+
+  /blackHistory/uids/{username}:
+    get:
+      tags:
+        - 用户历史
+      summary: 查询曾经使用过相同名字的所有用户 ID
+      operationId: getHistoryUidByUsername
+      parameters:
+        - in: path
+          name: username
+          schema:
+            type: string
+          required: true
+          description: 查询的用户名
+      responses:
+        "200":
+          description: 查询成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: integer
+                  format: int32
+                description: 用户 ID 的一个列表
+        "500":
+          $ref: "#/components/responses/AppError"
+
+  /tools/getFeed/{feed_id}:
+    get:
+      tags:
+        - 检索
+      summary: 通过犇犇 ID 查找犇犇
+      operationId: getFeed
+      parameters:
+        - in: path
+          name: feed_id
+          schema:
+            type: integer
+            format: int32
+          required: true
+          description: 需要查找的犇犇 ID
+      responses:
+        "200":
+          description: 查询成功（可能会有下架的情况）
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/FeedModel"
+                  - type: object
+                    properties:
+                      takedown:
+                        type: boolean
+                        example: true
+                        description: 说明犇犇被下架了
+                      takedown_info:
+                        $ref: "#/components/schemas/TakedownBatchModel"
+                    required:
+                      - takedown
+                      - takedown_info
+        "404":
+          description: 没有这条犇犇
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                    example: Benben not found
+        "500":
+          $ref: "#/components/responses/AppError"
+
+  /search/db:
+    get:
+      tags:
+        - 检索
+      summary: 通过数据库查询进行检索
+      operationId: searchDb
+      parameters:
+        - in: query
+          name: keyword
+          schema:
+            type: string
+          description: 关键词
+        - in: query
+          name: senders
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int32
+          style: form
+          explode: false
+          description: 发送人（可为多个）
+        - in: query
+          name: date_after
+          schema:
+            type: integer
+            format: int64
+          description: 在某一 Unix 时间戳（微秒）之后
+        - in: query
+          name: date_before
+          schema:
+            type: integer
+            format: int64
+          description: 在某一 Unix 时间戳（微秒）之前
+        - in: query
+          name: id_before
+          schema:
+            type: integer
+            format: int64
+          description: 过滤 ID 大于此值的犇犇（用于分页/滚动）。
+        - in: query
+          name: id_after
+          schema:
+            type: integer
+            format: int64
+          description: 过滤 ID 小于此值的犇犇（用于分页/滚动）。
+        - in: query
+          name: per_page
+          schema:
+            type: integer
+            format: uint64
+            default: 50
+          description: 每页犇犇数量
+      responses:
+        "200":
+          description: 搜索结果
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FeedModel"
+        "500":
+          $ref: "#/components/responses/AppError"
+
+  /tools/getRandom:
+    get:
+      tags:
+        - 杂项
+      summary: 获取一条随机犇犇（未下架）
+      operationId: getRandom
+      responses:
+        "200":
+          description: 得到了一个机选犇犇
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeedModel"
+        "404":
+          description: 犇犇未找到（基本不会发生）
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                    example: Benben not found
+        "500":
+          $ref: "#/components/responses/AppError"
+
+  /statistics:
+    get:
+      tags:
+        - 统计
+      summary: 获取每日/累计的数据量统计
+      operationId: getStatistics
+      responses:
+        "200":
+          description: 站点统计
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 统计信息的响应。
+                properties:
+                  total_count:
+                    type: integer
+                    format: uint64
+                    description: 犇犇总数
+                  today_count:
+                    type: integer
+                    format: uint64
+                    description: 24h 内已经保存的犇犇数量
+                required:
+                  - total_count
+                  - today_count
+        "500":
+          $ref: "#/components/responses/AppError"
+
+  /tools/at/{username}:
+    get:
+      tags:
+        - 实用工具
+      summary: 找到近 24h 内提及（@）到指定用户名的犇犇
+      operationId: whoAtMe
+      parameters:
+        - in: path
+          name: username
+          schema:
+            type: string
+          required: true
+          description: 被提及（@）的用户名
+      responses:
+        "200":
+          description: 过去 24 小时内提及该用户名犇犇列表
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FeedModel"
+        "500":
+          $ref: "#/components/responses/AppError"
+
+  /tools/heatmap/{uid}:
+    get:
+      tags:
+        - 统计
+      summary: 统计用户一年中每日的犇犇数量（热力图）
+      operationId: getHeatmap
+      parameters:
+        - in: path
+          name: uid
+          schema:
+            type: integer
+            format: int32
+          required: true
+          description: 用户 ID
+      responses:
+        "200":
+          description: 近一年内每日犇犇数量
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HeatmapQueryResult"
+        "500":
+          $ref: "#/components/responses/AppError"
+
+  /tools/circle/{uid}:
+    get:
+      tags:
+        - 统计
+      summary: 计算并获取用户社交圈（犇圈）
+      operationId: getActivityCircle
+      parameters:
+        - in: path
+          name: uid
+          schema:
+            type: integer
+            format: int32
+          required: true
+          description: 用户 ID
+      responses:
+        "200":
+          description: 犇圈结果
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActivityCircleResponse"
+        "500":
+          $ref: "#/components/responses/AppError"
+
+components:
+  schemas:
+    FeedModel:
+      type: object
+      description: 犇犇
+      properties:
+        id:
+          type: integer
+          format: int32
+          description: 犇犇 ID
+        user_id:
+          type: integer
+          format: int32
+          description: 发送人的用户 ID
+        username:
+          type: string
+          description: 在保存这条犇犇时发送人的用户名
+        content:
+          type: string
+          description: 犇犇的内容
+        time:
+          type: string
+          format: date-time
+          description: 发送本条犇犇的时间 (Asia/Shanghai)
+        grub_time:
+          type: string
+          format: date-time
+          description: 保存本条犇犇的时间 (Asia/Shanghai)
+      required:
+        - id
+        - user_id
+        - username
+        - content
+        - time
+        - grub_time
+
+    TakedownBatchModel:
+      type: object
+      description: 犇犇下架批次信息
+      properties:
+        batch_id:
+          type: integer
+          format: int32
+          description: 下架批次 ID
+        reason:
+          type: string
+          description: 下架原因
+        takedown_time:
+          type: string
+          format: date-time
+          description: 下架时间
+        takedown_user_id:
+          type: integer
+          format: int32
+          description: 下架人的用户 ID（值为 -1 为犇站自主规避）
+      required:
+        - id
+        - reason
+        - takedown_time
+        - takedown_user_id
+
+    HeatmapQueryResult:
+      type: object
+      description: 热力图的单日计数
+      properties:
+        date:
+          type: string
+          format: date # chrono::NaiveDate
+          description: 计数日期 (YYYY-MM-DD)
+        count:
+          type: integer
+          format: int64
+          description: 该日数量
+      required:
+        - date
+        - count
+
+    ActivityCircleItem:
+      type: object
+      properties:
+        uid:
+          type: integer
+          format: int32
+          description: 该犇圈成员的用户 ID
+        weight:
+          type: integer
+          format: uint64
+          description: 权重
+      required:
+        - uid
+        - weight
+
+    ActivityCircleResponse:
+      type: object
+      properties:
+        result:
+          type: array
+          items:
+            $ref: "#/components/schemas/ActivityCircleItem"
+          description: 犇圈成员基于权重的降序列表
+        cacheHit:
+          type: boolean
+          description: 如果结果来自 Redis 缓存，则为 True。
+      required:
+        - result
+        - benbenCnt
+        - cacheHit
+
+  responses:
+    AppError:
+      description: 内部服务错误
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              reason:
+                type: string
+                description: 错误原因
+              request:
+                type: array
+                description: 请求头部信息（[header-name, header-value]）
+                items:
+                  type: array
+                  minItems: 2
+                  maxItems: 2
+                  items:
+                    type: string
+              status:
+                type: integer
+                description: HTTP 响应码
+            required:
+              - reason
+              - status
+              - request

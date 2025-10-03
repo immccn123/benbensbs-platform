@@ -1,0 +1,63 @@
+---
+id: get-random
+title: "获取一条随机犇犇（未下架）"
+description: "获取一条随机犇犇（未下架）"
+sidebar_label: "获取一条随机犇犇（未下架）"
+hide_title: true
+hide_table_of_contents: true
+api: eJytVV1PG0cU/SvWfWqlDXYJfdk3qjSNHypFCX2yrGjsvdiT7u5sZsYIZK0EhIChIiQKCsU1IZb6gMiHUwmBY1nhz+ys8RN/IZ3dlTHYiZKmT/aO9557zrnnjqsgSUmAmYNwb7nffA95A5iHnEjK3KwFJpRQ3iGuxRwwgKPwmCtQgFmFyUxGf1goipx6+n0wQX3YUbV3QWc1aC8G7cOw0ekvrvc21noba2BAkbkSXanLiOfZtBi1Sd8XurYKolhGh+hvcsFDMIEV7mNRgnGlyQDP45qrpDEhag2VUldiCTkYMMu4Q2R8dH3yE2Cp7A3wDagI5Pf+G47aetpfXAo6nV59pbd9ENZOhjBd4uAQqJCcuqVRiMZBcLqn3vx5drob7jVjZuHO8Si0erKpoYf8/DxyDNWrr6jVR+rte10r6XhKA5kWkXgtemu81LDxekCyV18Jd477O0ep76YFJem7ZeKWyoR+rzuVeKVw7xvaxZ58YTtfp/RBhXK0dKqpBRdTHZrFhXeJE8M08/pM2prnTUTrV2ahDb6vsacyU6OhTwbVOAzXP6jau/NuTe13wsbroL0ZdOtq62lve/+8u/4tC3A56RZKQu1xduI8cbyI+U/oFtBNuUymZlnFtSIBWsKPY/d29VH/4UHY2FQbzf727lmr9f+x5UiSis+HNO6rHu+rv15CMkcUw+kmnJOFkbqz1kn4z7L6+6j/8CA4bYZLrfNuLVdGYiG/pqdtpJKHOWJXMB+Pgkp0xBhsh7rZ+KdJAxwyf/FwtSKREZkqJJEVMfbeuEz21szM7ZR6tqk6272XSyN5TbwaAF64kE/Gd0X74xO19TxoL4Z7zX59K2x04jCed2th4zBo/xG+OI71OijLLLnQ9YiILIMJacmYLdLDl7xAPodc/ydUocLtf5uUpfSEmU4XGceJQpSrCVEQ4OcNoO4si2QnC6Pbv9pNTd/OggEaJ+b5w0RmIqOH6jEhHRKlIb4Uv0LCJekDpyXOy7RnE+pGty2P9iKWl4NInl7ugcC8AWWmU5WDarVABP7Gbd/Xxw8qyBfAzOUNmCOckoIWlMv7BsTxiRz5HRfAhOliET1tY5QonZ6r+6G9GVj+y88z4PsfAcLzBNk=
+sidebar_class_name: "get api-method"
+info_path: docs/bpspec/犇站-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"获取一条随机犇犇（未下架）"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/tools/getRandom"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+获取一条随机犇犇（未下架）
+
+<ParamsDetails
+  parameters={undefined}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={undefined}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"得到了一个机选犇犇","content":{"application/json":{"schema":{"type":"object","description":"犇犇","properties":{"id":{"type":"integer","format":"int32","description":"犇犇 ID"},"user_id":{"type":"integer","format":"int32","description":"发送人的用户 ID"},"username":{"type":"string","description":"在保存这条犇犇时发送人的用户名"},"content":{"type":"string","description":"犇犇的内容"},"time":{"type":"string","format":"date-time","description":"发送本条犇犇的时间 (Asia/Shanghai)"},"grub_time":{"type":"string","format":"date-time","description":"保存本条犇犇的时间 (Asia/Shanghai)"}},"required":["id","user_id","username","content","time","grub_time"],"title":"FeedModel"}}}},"404":{"description":"犇犇未找到（基本不会发生）","content":{"application/json":{"schema":{"type":"object","properties":{"detail":{"type":"string","example":"Benben not found"}}}}}},"500":{"description":"内部服务错误","content":{"application/json":{"schema":{"type":"object","properties":{"reason":{"type":"string","description":"错误原因"},"request":{"type":"array","description":"请求头部信息（[header-name, header-value]）","items":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"string"}}},"status":{"type":"integer","description":"HTTP 响应码"}},"required":["reason","status","request"]}}}}}}
+>
+  
+</StatusCodes>
+
+
+      

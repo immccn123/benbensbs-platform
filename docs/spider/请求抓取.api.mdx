@@ -1,0 +1,71 @@
+---
+id: 请求抓取
+title: "请求抓取"
+description: "请求抓取"
+sidebar_label: "请求抓取"
+hide_title: true
+hide_table_of_contents: true
+api: eJylU81r1EAU/1fCw0Orw+7qMbeCXz1ZSj1tV5hNXpuxySSdmSwuIbAW0bggBS3WFkEWRBcq+HFwwfa/0Wyyp/4L+rLb2lbxYi6TvMl78/uaBAxf12A34cfhYd4fTF69ybNdaDGIuOIBGlS0m4CQYEPEjQcMJA8QbIiFq4GBdjwMONgJmG5EdW2UkOtAI4xBRY335lZX3Sts/jItlyBloHAzFgpdsI2KkYGL2lEiMiKk/yeve+W7h+XH0fjz1rj/It9+Wew/KnaG42xkLV638my3HAyPj7L8Wb98/3zS2823R3n2eLK/c3z0FNIWzddRKDVqAnat0aDl/BnlYFi8/TY9Ix99KQ63xztf8+zT994WMHBCaVAaauNR5AuHU1v9vqbe5B+kUcYB6XlnAxgsyg73hWst42aM2lg3QxVwA62Unoukz9IFBgEaL3TBhnU0UzE9sKGekOwp6Y6qc+JOrPxfAzxjIm3X6zoSLqpaG2UbZU23daWIkGthBVgYnxAX/SfFwV6RfSj3DqzbKytL1sLSIjCgoVNAV2uNWoPMikJtAl4Rn3l/Aes5IqeaGHxg6pHPhaQhFcZkxqMJdhWfFgMv1IYKSdLmGu8qP02pvBmj6oLdbDHocCV4m0A3E3CFpncX7DXu64vJSX4bB3PLs4zNW/+XJ/Z3QrMil11SjfsxfQGDDeye3I60lTLwkLuoKvDTrQXHwcicafojYeTXqf+3bqxAmv4EYAB7tQ==
+sidebar_class_name: "get api-method"
+info_path: docs/spider/犇站爬虫-http-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"请求抓取"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/{uids}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+请求抓取
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"uids","schema":{"type":"string","pattern":"^(\\d+,)*\\d+$"},"required":true,"description":"需要请求抓取的用户 ID 列表（半角逗号分隔）"}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={undefined}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"表示请求已经收到。","content":{"application/json":{"schema":{"type":"string","enum":["Ok","Invalid Request Format"]}}}}}}
+>
+  
+</StatusCodes>
+
+
+      

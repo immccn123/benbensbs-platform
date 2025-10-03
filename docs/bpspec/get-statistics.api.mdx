@@ -1,0 +1,63 @@
+---
+id: get-statistics
+title: "获取每日/累计的数据量统计"
+description: "获取每日/累计的数据量统计"
+sidebar_label: "获取每日/累计的数据量统计"
+hide_title: true
+hide_table_of_contents: true
+api: eJylU0tLG1EU/ivhrG+TVGwXs3NRWndC7SqEcjM5Zq7NPLz3RAxhwHdaQbOottW2aKAFQWpsEaRV8MfUmUlW/oV6Z4aYGDfF1cyduec753ucBhCvKDAKEJ3vd4/bUGTgeig5CdeZLIMBFaSXxEkoEqYCBhKV5zoKFRgNGMvn9aOMypTC0zU3FdHRbrT8O8VjYLoOoUP6Hve8qjBj7Nys0pcboEwLba7fqO4hGOCWZtEkYHdRY7yry3a41In2VoP3m8Gf7b+Ly8DAk3pkEslM5BKvvjbdWtIzRRUOYQUlMJhxpc0JDKgJh56OjzbaaEYbzXDxPNw5AZ8BuWVefwDe2LiVCdbXgrNf0Xnr6vJr8ONTtLeadtk56TVb4Pta17makFjWXgxSGB6g6Pv68pP7dA/W13orh+GXzWCj3dve7XY6D1F/WFSJPK1I7ymSwqmMkE36Blv7wecDSFmhGhSOS8nrI3Xdzln4czn4dtpbOUw8vr54W7CQl1E+criNLJMe5nm1hsXri3fAQBDa6h5sWziTya8xBjZfuD3crUhpxKIq4lRT93o8POyL6empTBLA6GBpxL1Uqz7grQqxe/4I962zoPUh7LTCj99z0Wmne9yO9lbDnZNw87jXbPUXyUay3HQltUGcLDAgpwa3U6GcR6kXugE1Wb1Bt4g8ZeRypisxW0KnhE5WlRT4RQbCmXFjvoKqmEb/aDczMTUJDDROMuDjbD6b1256riKbxzHQnvzH7EOM+wITLlDOq3LhaPR43kbKqwADvIoMLFenqACNRokrfCWrvq8/z9VQ1sEoFBnMcyl4SfMoFH0GSVxiId5gHQyYME30tHBxgnRa7u6DlqQv8vNn0+D7/wBlSBBj
+sidebar_class_name: "get api-method"
+info_path: docs/bpspec/犇站-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"获取每日/累计的数据量统计"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/statistics"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+获取每日/累计的数据量统计
+
+<ParamsDetails
+  parameters={undefined}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={undefined}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"站点统计","content":{"application/json":{"schema":{"type":"object","description":"统计信息的响应。","properties":{"total_count":{"type":"integer","format":"uint64","description":"犇犇总数"},"today_count":{"type":"integer","format":"uint64","description":"24h 内已经保存的犇犇数量"}},"required":["total_count","today_count"]}}}},"500":{"description":"内部服务错误","content":{"application/json":{"schema":{"type":"object","properties":{"reason":{"type":"string","description":"错误原因"},"request":{"type":"array","description":"请求头部信息（[header-name, header-value]）","items":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"string"}}},"status":{"type":"integer","description":"HTTP 响应码"}},"required":["reason","status","request"]}}}}}}
+>
+  
+</StatusCodes>
+
+
+      

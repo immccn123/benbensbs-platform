@@ -1,0 +1,335 @@
+# 爬虫任务订阅 WebSocket API
+
+import { useState, useEffect, useRef } from "react";
+import { format } from 'date-fns';
+
+export const WebSocketTester = () => {
+  const [ws, setWs] = useState(null);
+  const [connected, setConnected] = useState(false);
+  const [messages, setMessages] = useState([]);
+  const [wsUrl, setWsUrl] = useState("wss://spider.benben.sbs/ws");
+  const [taskId, setTaskId] = useState("1");
+  const [customMsg, setCustomMsg] = useState("");
+  const messagesEndRef = useRef(null);
+
+  const addMessage = (type, content, direction = "received") => {
+    setMessages((prev) => [
+      ...prev,
+      {
+        type,
+        content,
+        direction,
+        timestamp: format(new Date(), 'yyyy-MM-dd HH:mm:ss.SSS')
+      },
+    ]);
+  };
+
+  const connect = () => {
+    try {
+      const websocket = new WebSocket(wsUrl);
+      websocket.onopen = () => {
+        setConnected(true);
+        addMessage("system", "连接已建立", "system");
+      };
+      websocket.onmessage = (event) => {
+        try {
+          const data = JSON.parse(event.data);
+          addMessage("json", data, "received");
+        } catch {
+          addMessage("text", event.data, "received");
+        }
+      };
+      websocket.onerror = () => {
+        addMessage("system", "连接错误", "system");
+      };
+      websocket.onclose = () => {
+        setConnected(false);
+        addMessage("system", "连接已关闭", "system");
+      };
+      setWs(websocket);
+    } catch (error) {
+      addMessage("system", `连接失败: ${error.message}`, "system");
+    }
+  };
+
+  const disconnect = () => {
+    if (ws) {
+      ws.close();
+      setWs(null);
+    }
+  };
+
+  const sendMessage = (msg) => {
+    if (ws && connected) {
+      const msgStr = typeof msg === "string" ? msg : JSON.stringify(msg);
+      ws.send(msgStr);
+      addMessage("json", msg, "sent");
+    }
+  };
+
+  return (
+
+    <div>
+      <div>
+        <label>
+          <strong>WebSocket URL:</strong>
+          <br />
+          <input
+            type="text"
+            value={wsUrl}
+            onChange={(e) => setWsUrl(e.target.value)}
+            disabled={connected}
+            size="50"
+          />
+        </label>
+      </div>
+      <div>
+        <button class="openapi-explorer__request-btn" onClick={connected ? disconnect : connect}>
+          {connected ? "断开连接" : "连接"}
+        </button>
+        <span> 状态: {connected ? "已连接" : "未连接"}</span>
+      </div>
+      <hr />
+      <div>
+        <label>
+          Task ID:
+          <input
+            type="number"
+            value={taskId}
+            onChange={(e) => setTaskId(e.target.value)}
+            size="10"
+          />
+        </label>
+      </div>
+      <div>
+        <button
+          onClick={() => sendMessage({ "+": { id: +taskId } })}
+          disabled={!connected}
+        >
+          订阅任务
+        </button>
+        <button
+          onClick={() => sendMessage({ "-": { id: +taskId } })}
+          disabled={!connected}
+        >
+          取消订阅
+        </button>
+        <button onClick={() => sendMessage({ "p": null })} disabled={!connected}>
+          发送 Ping
+        </button>
+      </div>
+      <hr />
+      <div>
+        <strong>消息日志</strong>
+        <button onClick={() => setMessages([])}>清空</button>
+      </div>
+      <div
+        style={{
+          border: "1px solid #ccc",
+          height: "400px",
+          overflowY: "auto",
+          padding: "10px",
+          fontFamily: "monospace",
+          fontSize: "14px",
+        }}
+      >
+        {messages.length === 0 ? (
+          <p>暂无消息</p>
+        ) : (
+          messages.map((msg, idx) => (
+            <div
+              key={idx}
+              style={{
+                marginBottom: "10px",
+                borderBottom: "1px solid #eee",
+                paddingBottom: "5px",
+              }}
+            >
+              <div>
+                <strong>
+                  {msg.direction === "sent"
+                    ? "→ 发送"
+                    : msg.direction === "system"
+                      ? "• 系统"
+                      : "← 接收"}
+                </strong>{" "}
+                <small>{msg.timestamp}</small>
+              </div>
+              {msg.type === "json" ? (
+                <pre>{JSON.stringify(msg.content, null, 2)}</pre>
+              ) : (
+                <div>{msg.content}</div>
+              )}
+            </div>
+          ))
+        )}
+        <div ref={messagesEndRef} />
+      </div>
+      <div>
+        <input
+          type="text"
+          value={customMsg}
+          onChange={(e) => setCustomMsg(e.target.value)}
+          onKeyPress={(e) => {
+            if (e.key === "Enter") {
+              if (customMsg.trim()) {
+                try {
+                  const parsed = JSON.parse(customMsg);
+                  sendMessage(parsed);
+                } catch {
+                  ws?.send(customMsg);
+                  addMessage("text", customMsg, "sent");
+                }
+                setCustomMsg("");
+              }
+            }
+          }}
+          disabled={!connected}
+          placeholder="自定义消息 (JSON 或文本)"
+          size="50"
+        />
+        <button
+          onClick={() => {
+            if (customMsg.trim()) {
+              try {
+                const parsed = JSON.parse(customMsg);
+                sendMessage(parsed);
+              } catch {
+                ws?.send(customMsg);
+                addMessage("text", customMsg, "sent");
+              }
+              setCustomMsg("");
+            }
+          }}
+          disabled={!connected || !customMsg.trim()}
+        >
+          发送
+        </button>
+      </div>
+    </div>
+  );
+};
+
+## 概述
+
+本 API 用于订阅爬虫任务并获取状态变化。
+
+**WebSocket 端点**　`wss://spider.benben.sbs/ws`
+
+
+## 客户端消息格式
+
+客户端可以发送以下类型的消息：
+
+### 订阅任务
+
+```json
+{ "+": { "id": 1 } }
+```
+
+订阅指定 ID 的任务，之后会收到该任务的所有状态更新。建议在订阅任务之后再向爬虫服务器请求抓取。
+
+### 取消订阅
+
+```json
+{ "-": { "id": 1 } }
+```
+
+取消订阅指定 ID 的任务，不再接收该任务的更新。不常用。
+
+### 心跳 Ping
+
+```json
+{ "p": null }
+```
+
+发送心跳消息，服务器会返回文本 `"pong"`。
+
+
+## 服务端消息格式
+
+服务端推送的消息都遵循以下结构：
+
+```json
+{
+  "type": "消息类型",
+  "data": {
+    // 具体数据
+  }
+}
+```
+
+### 任务成功
+
+```json
+{
+  "type": "task_success",
+  "data": {
+    "id": 1,
+    "message": "任务完成"
+  }
+}
+```
+
+任务执行成功后推送。**订阅会自动取消**。
+
+### 任务错误
+
+```json
+{
+  "type": "task_error",
+  "data": {
+    "id": 1,
+    "message": "错误信息"
+  }
+}
+```
+
+任务执行失败后推送。**订阅会自动取消**。
+
+### 任务进度
+
+```json
+{
+  "type": "task_progress",
+  "data": {
+    "id": 1,
+    "message": "进度信息"
+  }
+}
+```
+
+任务执行过程中的进度更新。
+
+### 任务重试
+
+```json
+{
+  "type": "task_retrying",
+  "data": {
+    "id": 1,
+    "message": "重试信息"
+  }
+}
+```
+
+任务失败后准备重试时推送。
+
+### 通信错误
+
+```json
+{
+  "type": "communication_error",
+  "data": {
+    "message": "错误描述"
+  }
+}
+```
+
+消息格式错误或其他通信问题时推送。
+
+服务器支持标准的 WebSocket Ping/Pong 帧。
+
+## 在线测试
+
+<WebSocketTester />

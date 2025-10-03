@@ -1,0 +1,71 @@
+---
+id: 获取任务列表
+title: "获取任务列表"
+description: "获取任务列表"
+sidebar_label: "获取任务列表"
+hide_title: true
+hide_table_of_contents: true
+api: eJztVd1O1EAYfZXNFy9Am/1R9KJ3JBrljuh6taCZ3X5sB9ppmZkSNk0TJIuuGxUSBIRgCNEQEsSfC4ORCA8j3S5vobPtwkKJ8ADuTacze853vp859UGSqgC9BEf7+2Fz8/jdRthYgVENXMKJjRK5OvWBMtDBJdIEDRixEXTwqAEaiIqJNgHdB1lz1baQnLIqKAYpkSvck76REeOG1n9dPa5BoAHHSY9yNECX3EMNDBQVTl1JHfX/4/WZ9taz9pe91rfZVnMxnF+O1urR2+1WYy8zdDcTNlbam9sQjCoe4TpMoFACbubz6nGWq9VYCJsb7Td74fxy2PgaY3/PzIIGFYdJZFJhiOtatEIUJjcuFNBPZ+aUx7EioVd9CVxkRpwv9xiLV5MeevjUQlaVZqeW3HGRSxrL7CJOiQnnpAapKnR6cfRjNzyYCz/Wo4Xn0Vo9blNSAQ2oRFtcJjFu1JhnWWkx6uwUTpnEKvKUlPBgLt0Hxelwm8gYeGcANLApo7Zng17QAKeJ7VoIeqEwcLswECQSTqOVHcdCwlLRjg7fR0ur4e5K6/N36OEZI5bAINBAUqneoUjExJBEG9Rmt/yXlTX8tRi+fN3a/RCub7cPF9qbr/6X9R9lPTPLV0opntV4eqO1emtm/3jpMPy51ZtHvif+rd7Yg5alwj+SRHoCAvU7HyK+y+c6ZqM0HQN0qKKMvccEHXLKoJBPdV3M49ZfAlNKV+i5nHCpgTxbRlZGlhVl0bEUysacTqKJoqj5ItpZjRqf2qs7mQfF4nBmcHgINFCksaBCNp/NK1dzHSFt0jGPxCMv1HomnZOKSpyWOdcilCmqjlI/yaMEasJMR0i19v0yEfiYW0Ggtic95DXQS6MaTBFOSVmpLvlgUKHWRtLgVNgT94O+h8lU92eu5rzaxZq7146pSzdFLE+9gQYTWEs+F8FooIGJxEDe0RifDFYq6MoeTMqNVV9OOnz/XhGC4A/l8Kpd
+sidebar_class_name: "get api-method"
+info_path: docs/spider/犇站爬虫-http-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"获取任务列表"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+获取任务列表
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"uid","schema":{"type":"string","pattern":"^(\\d+,)*\\d+$"},"required":true,"description":"需要请求抓取的用户 ID 列表"}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={undefined}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"成功获取到列表。","content":{"application/json":{"schema":{"type":"object","required":["pending","running","queue_length"],"properties":{"pending":{"type":"array","description":"队列中待处理的任务列表","items":{"type":"object","required":["uid","full"],"properties":{"uid":{"type":"integer","description":"待抓取的用户 ID","format":"int64","minimum":1,"example":114514},"full":{"type":"boolean","description":"保留字段","example":false}},"title":"TaskItem"}},"running":{"type":"array","description":"当前正在运行的任务列表","items":{"type":"object","required":["uid","full"],"properties":{"uid":{"type":"integer","description":"待抓取的用户 ID","format":"int64","minimum":1,"example":114514},"full":{"type":"boolean","description":"保留字段","example":false}},"title":"TaskItem"}},"queue_length":{"type":"integer","description":"待处理队列的总长度","minimum":0,"example":3}},"title":"AllTaskStatus"}}}}}}
+>
+  
+</StatusCodes>
+
+
+      
